@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/brand/ethiroli-wordmark.svg" alt="Ethiroli (எதிரொலி)" width="420" />
+  <img src="assets/brand/ethiroli-social-banner.svg" alt="Ethiroli (எதிரொலி)" width="100%" />
 </p>
 
 # Ethiroli (எதிரொலி) — Sovereign Local Voice & Dubbing Studio

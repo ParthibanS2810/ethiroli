@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" color="#0F172A">
+  <!-- Equalizer Bars -->
+  <g stroke="currentColor" stroke-width="7" stroke-linecap="round">
+    <line x1="26" y1="118" x2="26" y2="138" opacity="0.45"/>
+    <line x1="42" y1="96"  x2="42" y2="160" opacity="0.85"/>
+    <line x1="214" y1="96"  x2="214" y2="160" opacity="0.85"/>
+    <line x1="230" y1="118" x2="230" y2="138" opacity="0.45"/>
+  </g>
+
+  <!-- Echo Offset Line -->
+  <path d="M 104 134 C 118 134, 126 144, 126 156 C 126 172, 112 184, 96 184 C 76 184, 66 166, 66 140 C 66 102, 88 76, 124 76 L 174 76 L 174 182"
+        transform="translate(9, 7)"
+        fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity="0.3"/>
+
+  <!-- Primary Glyph -->
+  <path d="M 104 134 C 118 134, 126 144, 126 156 C 126 172, 112 184, 96 184 C 76 184, 66 166, 66 140 C 66 102, 88 76, 124 76 L 174 76 L 174 182"
+        fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

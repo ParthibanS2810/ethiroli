@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B4A"/>
+      <stop offset="55%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#0B111E"/>
+
+  <!-- Single High-Contrast Side Bars -->
+  <line x1="11" y1="22" x2="11" y2="42" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="53" y1="22" x2="53" y2="42" stroke="#F97316" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Echo Shadow -->
+  <path d="M 26 34 C 30 34, 32 37, 32 40 C 32 45, 28 48, 24 48 C 19 48, 16 43, 16 36 C 16 25, 22 18, 32 18 L 44 18 L 44 47"
+        transform="translate(2.5, 2)"
+        fill="none" stroke="#8B5CF6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.35"/>
+
+  <!-- Core Glyph -->
+  <path d="M 26 34 C 30 34, 32 37, 32 40 C 32 45, 28 48, 24 48 C 19 48, 16 43, 16 36 C 16 25, 22 18, 32 18 L 44 18 L 44 47"
+        fill="none" stroke="url(#favGrad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

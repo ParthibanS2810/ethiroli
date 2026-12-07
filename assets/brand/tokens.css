@@ -1,0 +1,10 @@
+:root {
+  --ethiroli-bg: #0B111E;
+  --ethiroli-surface: #11192C;
+  --ethiroli-coral: #FF6B4A;
+  --ethiroli-magenta: #EC4899;
+  --ethiroli-violet: #8B5CF6;
+  --ethiroli-cyan: #38BDF8;
+  --ethiroli-amber: #F97316;
+  --ethiroli-gradient-core: linear-gradient(135deg, #FF6B4A 0%, #EC4899 50%, #8B5CF6 100%);
+}

@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Ethiroli (எதிரொலி) — Sovereign Local Voice Studio",
   description:
     "100% local voice-cloning, speech-synthesis, audiobook narration, and video dubbing studio.",
+  icons: {
+    icon: "/brand/favicon.svg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
