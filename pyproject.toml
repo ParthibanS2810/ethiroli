@@ -1,0 +1,29 @@
+[project]
+name = "ethiroli-engine"
+version = "0.1.0"
+license = "Apache-2.0"
+description = "Sovereign local ML engine for Ethiroli (isolated multi-venv worker runtime)"
+requires-python = ">=3.12,<3.15"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "numpy", "scipy", "soundfile"]
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+pythonpath = ["engine/src"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "S"]
+ignore = ["S101", "S603", "S607"]
+
+[tool.ruff.lint.per-file-ignores]
+"engine/tests/**" = ["S"]
+
+[tool.ruff.format]
+quote-style = "double"

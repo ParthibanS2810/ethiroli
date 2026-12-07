@@ -1,0 +1,31 @@
+# Ethiroli (எதிரொலி) Workspace
+[workspace]
+resolver = "3"
+members = [
+    "crates/ethiroli-protocol",
+    "crates/ethiroli-supervisor",
+    "crates/ethiroli-api",
+    "crates/ethiroli-server",
+    "crates/ethiroli-mcp",
+    "crates/ethiroli-audio",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+
+[workspace.dependencies]
+ethiroli-protocol = { path = "crates/ethiroli-protocol" }
+ethiroli-supervisor = { path = "crates/ethiroli-supervisor" }
+ethiroli-api = { path = "crates/ethiroli-api" }
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

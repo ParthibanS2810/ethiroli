@@ -1,0 +1,26 @@
+[package]
+name = "ethiroli-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+axum = "0.8"
+base64 = "0.22"
+ethiroli-protocol = { workspace = true }
+ethiroli-supervisor = { workspace = true }
+futures = "0.3"
+getrandom = "0.3"
+serde = { workspace = true }
+serde_json = { workspace = true }
+subtle = "2.6"
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { version = "0.7", features = ["io"] }
+tracing = { workspace = true }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
+tempfile = "3"

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Ethiroli Mark">
+  <defs>
+    <linearGradient id="mark-grad" x1="16" y1="20" x2="112" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A45"/>
+      <stop offset="52%" stop-color="#F43F5E"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+  </defs>
+  <path d="M 24 40 A 44 44 0 0 0 24 88" stroke="#38BDF8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path d="M 104 40 A 44 44 0 0 1 104 88" stroke="#FF7A45" stroke-width="5" stroke-linecap="round" stroke-opacity="0.65"/>
+  <path
+    d="M 52 58
+       C 43 58, 39 50, 46 43
+       C 54 35, 70 35, 78 43
+       C 86 51, 82 67, 68 71
+       L 45 71
+       L 45 92
+       L 86 92"
+    stroke="url(#mark-grad)"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="86" cy="52" r="5" fill="#38BDF8"/>
+</svg>

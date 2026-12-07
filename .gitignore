@@ -1,0 +1,39 @@
+# Rust & Cargo
+/target/
+**/target/
+Cargo.lock
+
+# Python & uv
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Next.js / Tauri
+ui/node_modules/
+ui/.next/
+ui/out/
+crates/ethiroli-tauri/gen/
+
+# Runtime, models & local data
+runtime/
+runtime.toml
+data/
+dist/
+*.wav
+*.mp3
+*.m4a
+*.m4b
+*.mp4
+*.pth
+*.safetensors
+*.gguf
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

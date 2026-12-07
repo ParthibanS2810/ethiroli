@@ -1,0 +1,95 @@
+{
+  "schema_version": "1.0.0",
+  "project": "ethiroli",
+  "transport": {
+    "framing": "ndjson",
+    "encoding": "utf-8",
+    "max_line_bytes": 16777216,
+    "audio_passing": "absolute_file_path",
+    "logs_stream": "stderr"
+  },
+  "error_codes": [
+    "bad_request",
+    "not_found",
+    "busy",
+    "not_ready",
+    "paused",
+    "cancelled",
+    "no_memory",
+    "internal"
+  ],
+  "license_tiers": {
+    "permissive": "Commercial-safe (Apache-2.0 / MIT / BSD)",
+    "non_commercial": "Research / Personal Only (CC BY-NC / Community License)",
+    "copyleft": "Copyleft (GPL-3.0 — local user fetch only)"
+  },
+  "methods": [
+    { "name": "hello", "group": "system", "async_job": false, "summary": "Return engine version, device capabilities, and loaded models" },
+    { "name": "shutdown", "group": "system", "async_job": false, "summary": "Gracefully drain in-flight requests and terminate ML workers" },
+    { "name": "components.list", "group": "system", "async_job": false, "summary": "List installable ML modules with license tiers and disk status" },
+    { "name": "components.set", "group": "system", "async_job": false, "summary": "Enable or disable optional ML components" },
+    { "name": "models.status", "group": "system", "async_job": false, "summary": "Query current load state and VRAM usage of registered backends" },
+
+    { "name": "voices.list", "group": "voices", "async_job": false, "summary": "List available cloned, designed, and trained voices" },
+    { "name": "voices.create", "group": "voices", "async_job": false, "summary": "Create a new voice profile" },
+    { "name": "voices.rename", "group": "voices", "async_job": false, "summary": "Rename an existing voice profile" },
+    { "name": "voices.delete", "group": "voices", "async_job": false, "summary": "Delete a voice profile and its dataset" },
+    { "name": "voices.import", "group": "voices", "async_job": false, "summary": "Import a voice bundle or RVC checkpoint" },
+    { "name": "voices.warm", "group": "voices", "async_job": false, "summary": "Pre-warm voice reference encoding in the active TTS worker" },
+    { "name": "voices.set_reference", "group": "voices", "async_job": false, "summary": "Set manual reference audio clip for zero-shot cloning" },
+    { "name": "voices.design", "group": "voices", "async_job": true, "summary": "Synthesize a synthetic voice take from text description" },
+    { "name": "voices.design_cancel", "group": "voices", "async_job": false, "summary": "Cancel active voice design job" },
+    { "name": "voices.reference_from_media", "group": "voices", "async_job": true, "summary": "Extract clean reference clip from video/audio pool" },
+    { "name": "voices.media_cancel", "group": "voices", "async_job": false, "summary": "Cancel active media reference extraction job" },
+
+    { "name": "tts.generate", "group": "tts", "async_job": true, "summary": "Synthesize speech (streaming chunks) with cloning, speed, and optional VC" },
+    { "name": "tts.cancel", "group": "tts", "async_job": false, "summary": "Cancel active TTS generation job" },
+
+    { "name": "dataset.summary", "group": "dataset", "async_job": false, "summary": "Return dataset duration, readiness tier, and part list" },
+    { "name": "dataset.add", "group": "dataset", "async_job": false, "summary": "Ingest, normalize (-20 dBFS), and score audio into voice dataset" },
+    { "name": "dataset.remove", "group": "dataset", "async_job": false, "summary": "Remove a recording part from a voice dataset" },
+    { "name": "recording.check", "group": "dataset", "async_job": false, "summary": "Assess SNR, clipping, silence, and duration of a recording" },
+    { "name": "text.analyze", "group": "dataset", "async_job": false, "summary": "Analyze phoneme/word coverage and language of recording script" },
+    { "name": "media.combine", "group": "dataset", "async_job": true, "summary": "Combine and clean multi-file media into a voice dataset" },
+
+    { "name": "train.start", "group": "train", "async_job": true, "summary": "Start RVC voice model training (preprocess, extract, train, index)" },
+    { "name": "train.pause", "group": "train", "async_job": false, "summary": "Pause training cleanly at next safe checkpoint" },
+    { "name": "train.resume", "group": "train", "async_job": true, "summary": "Resume paused or interrupted RVC training from latest valid checkpoint" },
+    { "name": "train.cancel", "group": "train", "async_job": false, "summary": "Cancel active RVC training job" },
+    { "name": "train.status", "group": "train", "async_job": false, "summary": "Query RVC training status and checkpoint state" },
+
+    { "name": "redub.probe", "group": "redub", "async_job": false, "summary": "Probe media streams and generate 44.1 kHz preview WAV" },
+    { "name": "redub.prepare", "group": "redub", "async_job": true, "summary": "Preload ASR and run background stem separation for video" },
+    { "name": "redub.transcribe", "group": "redub", "async_job": true, "summary": "Transcribe audio via Whisper with word-level timestamps" },
+    { "name": "redub.dub", "group": "redub", "async_job": true, "summary": "Translate segments via NLLB-200 and synthesize time-fitted dub" },
+    { "name": "redub.render", "group": "redub", "async_job": true, "summary": "Mix dubbed vocals with ducked background, subtitles, and mux video" },
+    { "name": "redub.cancel", "group": "redub", "async_job": false, "summary": "Cancel active redubbing job" },
+
+    { "name": "text.import", "group": "book", "async_job": false, "summary": "Parse TXT/MD/EPUB/PDF/DOCX/FB2/SRT into clean chapters" },
+    { "name": "book.cast", "group": "book", "async_job": true, "summary": "Analyze characters and assign narrator/speaker voices via local LLM" },
+    { "name": "book.cast_cancel", "group": "book", "async_job": false, "summary": "Cancel active character casting job" },
+    { "name": "book.start", "group": "book", "async_job": true, "summary": "Start or resume multi-speaker audiobook synthesis" },
+    { "name": "book.pause", "group": "book", "async_job": false, "summary": "Pause audiobook synthesis cleanly" },
+    { "name": "book.resume", "group": "book", "async_job": true, "summary": "Resume paused audiobook synthesis" },
+    { "name": "book.cancel", "group": "book", "async_job": false, "summary": "Cancel audiobook synthesis" },
+    { "name": "book.status", "group": "book", "async_job": false, "summary": "Query chapter progress and state for a book" },
+
+    { "name": "outputs.list", "group": "outputs", "async_job": false, "summary": "List synthesized audio/video result artifacts" },
+    { "name": "outputs.play", "group": "outputs", "async_job": false, "summary": "Ensure 44.1 kHz playable WAV sidecar for an output" },
+    { "name": "outputs.delete", "group": "outputs", "async_job": false, "summary": "Delete an output artifact and its sidecar metadata" },
+    { "name": "video.export", "group": "outputs", "async_job": true, "summary": "Export audio/slideshow/subtitled video via ffmpeg" },
+    { "name": "video.cancel", "group": "outputs", "async_job": false, "summary": "Cancel active video export job" }
+  ],
+  "events": [
+    { "name": "ready", "summary": "Emitted once on engine startup with initial hello payload" },
+    { "name": "models", "summary": "Backend load state transition (missing | idle | loading | ready | paused | no_memory)" },
+    { "name": "tts.chunk", "summary": "Incremental synthesized audio segment file path" },
+    { "name": "tts.done", "summary": "Final concatenated TTS output path and duration" },
+    { "name": "train.progress", "summary": "RVC training stage, epoch, loss, and ETA update" },
+    { "name": "redub.progress", "summary": "Dubbing stage, segment index, and completion fraction" },
+    { "name": "book.progress", "summary": "Audiobook chapter and segment synthesis progress" },
+    { "name": "video.progress", "summary": "FFmpeg video export progress" },
+    { "name": "job.error", "summary": "Structured error emitted by a background job" },
+    { "name": "engine.exited", "summary": "Synthesized by Rust supervisor when engine process exits" }
+  ]
+}

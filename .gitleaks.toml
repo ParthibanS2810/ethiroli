@@ -1,0 +1,16 @@
+title = "Ethiroli Secret Scanning"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore local runtime, downloaded model weights, build outputs, and lockfiles"
+paths = [
+    '''^runtime/''',
+    '''^data/''',
+    '''^dist/''',
+    '''^target/''',
+    '''^ui/node_modules/''',
+    '''^ui/\.next/''',
+    '''^ui/out/''',
+]
